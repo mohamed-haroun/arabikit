@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify Paymob callbacks in Laravel | Arabikit</title>
+<meta name="description" content="Laravel package that verifies the HMAC-SHA512 signature on Paymob payment callbacks, so a forged notification cannot fulfil an order. Middleware, class and tests.">
+<meta name="keywords" content="paymob laravel, paymob hmac laravel, verify paymob webhook, laravel payment webhook security">
+<link rel="canonical" href="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-paymob-hmac/">
+<link rel="alternate" hreflang="en" href="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-paymob-hmac/">
+<link rel="alternate" hreflang="ar" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-paymob-hmac/">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-paymob-hmac/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#14202b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arabikit">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Verify Paymob callbacks in Laravel | Arabikit">
+<meta property="og:description" content="Laravel package that verifies the HMAC-SHA512 signature on Paymob payment callbacks, so a forged notification cannot fulfil an order. Middleware, class and tests.">
+<meta property="og:url" content="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-paymob-hmac/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Verify Paymob callbacks in Laravel | Arabikit">
+<meta name="twitter:description" content="Laravel package that verifies the HMAC-SHA512 signature on Paymob payment callbacks, so a forged notification cannot fulfil an order. Middleware, class and tests.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "laravel-paymob-hmac", "codeRepository": "https://github.com/mohamed-haroun/laravel-paymob-hmac", "programmingLanguage": "PHP", "license": "https://opensource.org/licenses/MIT", "description": "Laravel package that verifies the HMAC-SHA512 signature on Paymob payment callbacks, so a forged notification cannot fulfil an order. Middleware, class and tests.", "url": "https://mohamed-haroun.github.io/arabikit/en/packages/laravel-paymob-hmac/", "inLanguage": "en", "author": {"@type": "Person", "name": "Mohamed Haroun", "url": "https://github.com/mohamed-haroun"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohamed-haroun.github.io/arabikit/en/"}, {"@type": "ListItem", "position": 2, "name": "Packages", "item": "https://mohamed-haroun.github.io/arabikit/en/packages/"}, {"@type": "ListItem", "position": 3, "name": "laravel-paymob-hmac", "item": "https://mohamed-haroun.github.io/arabikit/en/packages/laravel-paymob-hmac/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../en/"><span class="mark">ع</span><span>Arabikit</span></a>
+<nav aria-label="Navigation">
+<a href="../../en/packages/">Packages</a>
+<a href="../../en/#principle">Principle</a>
+<a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a>
+<a class="lang" href="../../packages/laravel-paymob-hmac/" hreflang="ar" lang="ar">العربية</a>
+</nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<p class="crumbs"><a href="../../en/">Home</a><span>›</span><a href="../../en/packages/">Packages</a><span>›</span>laravel-paymob-hmac</p>
+<h1>Verify Paymob callbacks in Laravel</h1>
+<p class="lead">Anyone who knows your callback URL can POST a fake payment notification. This package checks Paymob's signature before the order is fulfilled.</p>
+<div class="meta">
+<span>Requirements: <b>PHP 8.2+ · Laravel 11 or 12</b></span>
+<span>Tests: <b>4 tests and 9 assertions</b></span>
+</div>
+</div></div>
+<section><div class="wrap">
+<div class="panel">
+<h2>The problem</h2>
+<p>Paymob POSTs to a route of yours after every payment. If that route accepts anything, a request with success=true fulfils an order for free. The fix is to recompute the HMAC-SHA512 over the same 20 fields Paymob signs, in the same order, and compare.</p>
+</div>
+<div class="panel">
+<h2>Install</h2>
+<p class="sub">Set the secret from Paymob: Settings > API Keys > HMAC Secret.</p>
+<div class="codebox"><div class="bar"><span class="langlabel">bash</span><button class="copy" type="button" data-copy data-copied="Copied">Copy</button></div><pre><code>composer require mohamed-haroun/laravel-paymob-hmac</code></pre></div>
+<h2>Example: As route middleware</h2>
+<div class="codebox"><div class="bar"><span class="langlabel">php</span><button class="copy" type="button" data-copy data-copied="Copied">Copy</button></div><pre><code>Route::post('/paymob/callback', PaymobCallbackController::class)
+    -&gt;middleware(\MohamedHaroun\PaymobHmac\Http\Middleware\VerifyPaymobHmac::class);</code></pre></div>
+<h2>Or call it directly</h2>
+<div class="codebox"><div class="bar"><span class="langlabel">php</span><button class="copy" type="button" data-copy data-copied="Copied">Copy</button></div><pre><code>use MohamedHaroun\PaymobHmac\PaymobHmac;
+
+$ok = app(PaymobHmac::class)-&gt;verify(
+    $request-&gt;json('obj'),
+    $request-&gt;query('hmac'),
+);</code></pre></div>
+</div>
+<div class="panel">
+<h2>What is inside</h2>
+<ul class="clean"><li>HMAC-SHA512 over the 20 documented fields, booleans cast to true/false</li><li>Constant-time comparison (hash_equals); a wrong or missing signature gets a 401</li><li>Route middleware, or a plain class you can call anywhere</li><li>One setting: PAYMOB_HMAC_SECRET from the Paymob dashboard</li></ul>
+</div>
+<div class="limits">
+<h2>Limits</h2>
+<p class="note">This section is written straight: what is missing and what has not been tried.</p>
+<ul><li>Only the POST Transaction Processed callback. Card-token and the GET response callback sign different field lists and are not supported yet.</li><li>Paymob's docs do not say what a null field becomes; the package treats it as an empty string. If a callback fails because of a null field, open an issue with the payload (redacted).</li><li>Verifying is not enough on its own: store obj.id with a unique constraint so a retried callback does not fulfil an order twice.</li></ul>
+</div>
+<div class="panel">
+<h2>Tests</h2>
+<p>4 tests and 9 assertions, including Paymob's documented sample transaction with a fixed expected signature.</p>
+<div class="links">
+<a href="https://github.com/mohamed-haroun/laravel-paymob-hmac" rel="noopener">GitHub</a>
+<a href="https://packagist.org/packages/mohamed-haroun/laravel-paymob-hmac" rel="noopener">Packagist</a>
+<a href="https://github.com/mohamed-haroun/laravel-paymob-hmac#readme" rel="noopener">Full docs (README)</a>
+</div>
+</div>
+<div class="next">
+<h2>Other packages</h2>
+<div class="cards"><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🗺️</span><h3>laravel-egypt-governorates</h3></div>
+<p>The 27 governorates in Arabic and English with stable slugs, so you stop retyping the list in every project.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-egypt-governorates</code></pre>
+<a class="go" href="../../en/packages/laravel-egypt-governorates/">Package page</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">↔️</span><h3>laravel-rtl-starter</h3></div>
+<p>Locale per request, the right page direction, and Arabic validation messages, without touching every view.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-rtl-starter</code></pre>
+<a class="go" href="../../en/packages/laravel-rtl-starter/">Package page</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🛍️</span><h3>laravel-zid</h3></div>
+<p>OAuth, the headers Zid expects, and the products, orders, customers and webhooks endpoints in one client.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-zid</code></pre>
+<a class="go" href="../../en/packages/laravel-zid/">Package page</a>
+</article></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h2>Arabikit</h2><div>Packages by <a href="https://mohamedharoun.site" rel="noopener">Mohamed Haroun</a></div></div>
+<div><h2>Links</h2><ul>
+<li><a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a></li>
+<li><a href="https://packagist.org/packages/mohamed-haroun/" rel="noopener">Packagist</a></li>
+<li><a href="https://mohamed-haroun.github.io/laravel-dev-tools/" rel="noopener">Free Laravel tools</a></li>
+<li><a href="https://mohamedharoun.site" rel="noopener">Personal site</a></li>
+</ul></div>
+</div>
+<div class="byline">All packages are MIT. No tracking and no ads on this site. · Last updated December 2026</div>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+</body></html>
