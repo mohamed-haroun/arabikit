@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متاجر زد في Laravel | عربيكِت</title>
+<meta name="description" content="باكدج Laravel لواجهة متاجر زد: OAuth والمنتجات والطلبات والعملاء والـ webhooks، مع استثناءات واضحة واختبارات.">
+<meta name="keywords" content="zid laravel, زد لارافيل, zid api, متجر زد, laravel saudi ecommerce api, zid oauth">
+<link rel="canonical" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-zid/">
+<link rel="alternate" hreflang="ar" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-zid/">
+<link rel="alternate" hreflang="en" href="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-zid/">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-zid/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#14202b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arabikit">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="متاجر زد في Laravel | عربيكِت">
+<meta property="og:description" content="باكدج Laravel لواجهة متاجر زد: OAuth والمنتجات والطلبات والعملاء والـ webhooks، مع استثناءات واضحة واختبارات.">
+<meta property="og:url" content="https://mohamed-haroun.github.io/arabikit/packages/laravel-zid/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="متاجر زد في Laravel | عربيكِت">
+<meta name="twitter:description" content="باكدج Laravel لواجهة متاجر زد: OAuth والمنتجات والطلبات والعملاء والـ webhooks، مع استثناءات واضحة واختبارات.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "laravel-zid", "codeRepository": "https://github.com/mohamed-haroun/laravel-zid", "programmingLanguage": "PHP", "license": "https://opensource.org/licenses/MIT", "description": "باكدج Laravel لواجهة متاجر زد: OAuth والمنتجات والطلبات والعملاء والـ webhooks، مع استثناءات واضحة واختبارات.", "url": "https://mohamed-haroun.github.io/arabikit/packages/laravel-zid/", "inLanguage": "ar", "author": {"@type": "Person", "name": "Mohamed Haroun", "url": "https://github.com/mohamed-haroun"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mohamed-haroun.github.io/arabikit/"}, {"@type": "ListItem", "position": 2, "name": "الباكدجات", "item": "https://mohamed-haroun.github.io/arabikit/packages/"}, {"@type": "ListItem", "position": 3, "name": "laravel-zid", "item": "https://mohamed-haroun.github.io/arabikit/packages/laravel-zid/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../"><span class="mark">ع</span><span>عربيكِت</span></a>
+<nav aria-label="التنقل">
+<a href="../../packages/">الباكدجات</a>
+<a href="../../#principle">المبدأ</a>
+<a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a>
+<a class="lang" href="../../en/packages/laravel-zid/" hreflang="en" lang="en">English</a>
+</nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<p class="crumbs"><a href="../../">الرئيسية</a><span>›</span><a href="../../packages/">الباكدجات</a><span>›</span>laravel-zid</p>
+<h1>متاجر زد في Laravel</h1>
+<p class="lead">OAuth، والهيدرز اللي زد بيطلبها، وendpoints للمنتجات والطلبات والعملاء والـ webhooks — في كلاس واحد.</p>
+<div class="meta">
+<span>المتطلبات: <b>PHP 8.2+ · Laravel 12 أو 13 · حساب Zid Partner</b></span>
+<span>الاختبارات: <b>29 اختبار و62 تحقق في 3 ملفات</b></span>
+</div>
+</div></div>
+<section><div class="wrap">
+<div class="panel">
+<h2>المشكلة</h2>
+<p>واجهة زد محتاجة OAuth بالـ authorization code، وmanager token، وهيدرز زيادة على طلبات المنتجات، والـ webhook بيتحقق بـ Basic Auth. كتابة ده من الأول في كل مشروع تكرار ليه تفاصيل سهلة الغلط.</p>
+</div>
+<div class="panel">
+<h2>التركيب</h2>
+<p class="sub">محتاجة ZID_CLIENT_ID و ZID_CLIENT_SECRET من تطبيق عندك على Zid Partners.</p>
+<div class="codebox"><div class="bar"><span class="langlabel">bash</span><button class="copy" type="button" data-copy data-copied="تم النسخ">نسخ</button></div><pre><code>composer require mohamed-haroun/laravel-zid</code></pre></div>
+<h2>مثال: الاتصال والاستخدام</h2>
+<div class="codebox"><div class="bar"><span class="langlabel">php</span><button class="copy" type="button" data-copy data-copied="تم النسخ">نسخ</button></div><pre><code>use MohamedHaroun\Zid\Facades\Zid;
+
+$zid = Zid::connect($authorizationToken, $managerToken);
+
+$zid-&gt;orders()-&gt;list(['order_status' =&gt; 'new']);
+$zid-&gt;products()-&gt;find($id);</code></pre></div>
+<h2>الـ webhook</h2>
+<div class="codebox"><div class="bar"><span class="langlabel">php</span><button class="copy" type="button" data-copy data-copied="تم النسخ">نسخ</button></div><pre><code>Route::post('/zid/webhook', ZidWebhookController::class)
+    -&gt;middleware('zid.webhook');</code></pre></div>
+</div>
+<div class="panel">
+<h2>اللي جواها</h2>
+<ul class="clean"><li>OAuth كامل: state، exchangeCode، وrefresh بيرجّع refresh token جديد ويلغي القديم</li><li>موارد جاهزة: account و products و orders و customers و webhooks، مع pagination للمنتجات والعملاء</li><li>استثناءات واضحة: ZidException فيه status و errorCode، وRateLimitException فيه retryAfter</li><li>Middleware للـ webhook بيتحقق من Basic Auth، وكل الطلبات عبر Laravel HTTP client فـ Http::fake() بيشتغل</li></ul>
+</div>
+<div class="limits">
+<h2>الحدود</h2>
+<p class="note">القسم ده مكتوب بصراحة: اللي ناقص واللي لسه متجربش.</p>
+<ul><li>مكتوبة من توثيق زد بس، ومتجربتش على متجر زد حقيقي. الاختبارات بتزيّف الـ HTTP.</li><li>التغطية ناقصة: categories و variants و stock و coupons و reverse orders مش متعمولين. ZidClient فيه get و post و put و patch و delete لو احتجتهم.</li><li>مش بتحوّل الـ webhook payload لكائنات.</li><li>Laravel 12 و13 بس. إصدارات 11 كلها عليها security advisories عشان كده مستثناة.</li></ul>
+</div>
+<div class="panel">
+<h2>الاختبارات</h2>
+<p>29 اختبار و62 تحقق في 3 ملفات، كلها بـ HTTP متزيّف على أشكال الطلبات والردود من توثيق زد.</p>
+<div class="links">
+<a href="https://github.com/mohamed-haroun/laravel-zid" rel="noopener">GitHub</a>
+<a href="https://packagist.org/packages/mohamed-haroun/laravel-zid" rel="noopener">Packagist</a>
+<a href="https://github.com/mohamed-haroun/laravel-zid#readme" rel="noopener">التوثيق الكامل (README)</a>
+</div>
+</div>
+<div class="next">
+<h2>باكدجات تانية</h2>
+<div class="cards"><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🔐</span><h3>laravel-paymob-hmac</h3></div>
+<p>أي حد يعرف رابط الـ callback يقدر يبعت إشعار دفع مزيف. الباكدج دي بتتحقق من توقيع Paymob قبل ما الطلب يتنفّذ.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-paymob-hmac</code></pre>
+<a class="go" href="../../packages/laravel-paymob-hmac/">صفحة الباكدج</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🗺️</span><h3>laravel-egypt-governorates</h3></div>
+<p>الـ27 محافظة بالعربي والإنجليزي مع slug ثابت، بدل ما تكتب القايمة من أول وجديد في كل مشروع.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-egypt-governorates</code></pre>
+<a class="go" href="../../packages/laravel-egypt-governorates/">صفحة الباكدج</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">↔️</span><h3>laravel-rtl-starter</h3></div>
+<p>لغة لكل طلب، اتجاه الصفحة، ورسائل تحقق بالعربي — من غير ما تعدّل كل view في المشروع.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-rtl-starter</code></pre>
+<a class="go" href="../../packages/laravel-rtl-starter/">صفحة الباكدج</a>
+</article></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h2>عربيكِت</h2><div>باكدجات من <a href="https://mohamedharoun.site" rel="noopener">محمد هارون</a></div></div>
+<div><h2>روابط</h2><ul>
+<li><a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a></li>
+<li><a href="https://packagist.org/packages/mohamed-haroun/" rel="noopener">Packagist</a></li>
+<li><a href="https://mohamed-haroun.github.io/laravel-dev-tools/" rel="noopener">أدوات Laravel مجانية</a></li>
+<li><a href="https://mohamedharoun.site" rel="noopener">الموقع الشخصي</a></li>
+</ul></div>
+</div>
+<div class="byline">كل الباكدجات MIT. مفيش تتبع ولا إعلانات على الموقع ده. · آخر تحديث: ديسمبر 2026</div>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+</body></html>
