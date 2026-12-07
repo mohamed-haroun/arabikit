@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التحقق من توقيع Paymob في Laravel | عربيكِت</title>
+<meta name="description" content="باكدج Laravel للتحقق من توقيع HMAC-SHA512 لإشعارات الدفع من Paymob، عشان محدش يبعت إشعار دفع مزيف. Middleware وكلاس واختبارات.">
+<meta name="keywords" content="paymob laravel, بايموب لارافيل, التحقق من توقيع paymob, hmac paymob, laravel payment webhook, تأمين الدفع في لارافيل">
+<link rel="canonical" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-paymob-hmac/">
+<link rel="alternate" hreflang="ar" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-paymob-hmac/">
+<link rel="alternate" hreflang="en" href="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-paymob-hmac/">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-paymob-hmac/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#14202b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arabikit">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="التحقق من توقيع Paymob في Laravel | عربيكِت">
+<meta property="og:description" content="باكدج Laravel للتحقق من توقيع HMAC-SHA512 لإشعارات الدفع من Paymob، عشان محدش يبعت إشعار دفع مزيف. Middleware وكلاس واختبارات.">
+<meta property="og:url" content="https://mohamed-haroun.github.io/arabikit/packages/laravel-paymob-hmac/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="التحقق من توقيع Paymob في Laravel | عربيكِت">
+<meta name="twitter:description" content="باكدج Laravel للتحقق من توقيع HMAC-SHA512 لإشعارات الدفع من Paymob، عشان محدش يبعت إشعار دفع مزيف. Middleware وكلاس واختبارات.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "laravel-paymob-hmac", "codeRepository": "https://github.com/mohamed-haroun/laravel-paymob-hmac", "programmingLanguage": "PHP", "license": "https://opensource.org/licenses/MIT", "description": "باكدج Laravel للتحقق من توقيع HMAC-SHA512 لإشعارات الدفع من Paymob، عشان محدش يبعت إشعار دفع مزيف. Middleware وكلاس واختبارات.", "url": "https://mohamed-haroun.github.io/arabikit/packages/laravel-paymob-hmac/", "inLanguage": "ar", "author": {"@type": "Person", "name": "Mohamed Haroun", "url": "https://github.com/mohamed-haroun"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mohamed-haroun.github.io/arabikit/"}, {"@type": "ListItem", "position": 2, "name": "الباكدجات", "item": "https://mohamed-haroun.github.io/arabikit/packages/"}, {"@type": "ListItem", "position": 3, "name": "laravel-paymob-hmac", "item": "https://mohamed-haroun.github.io/arabikit/packages/laravel-paymob-hmac/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../"><span class="mark">ع</span><span>عربيكِت</span></a>
+<nav aria-label="التنقل">
+<a href="../../packages/">الباكدجات</a>
+<a href="../../#principle">المبدأ</a>
+<a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a>
+<a class="lang" href="../../en/packages/laravel-paymob-hmac/" hreflang="en" lang="en">English</a>
+</nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<p class="crumbs"><a href="../../">الرئيسية</a><span>›</span><a href="../../packages/">الباكدجات</a><span>›</span>laravel-paymob-hmac</p>
+<h1>التحقق من توقيع Paymob في Laravel</h1>
+<p class="lead">أي حد يعرف رابط الـ callback يقدر يبعت إشعار دفع مزيف. الباكدج دي بتتحقق من توقيع Paymob قبل ما الطلب يتنفّذ.</p>
+<div class="meta">
+<span>المتطلبات: <b>PHP 8.2+ · Laravel 11 أو 12</b></span>
+<span>الاختبارات: <b>4 اختبارات و9 تحققات</b></span>
+</div>
+</div></div>
+<section><div class="wrap">
+<div class="panel">
+<h2>المشكلة</h2>
+<p>Paymob بيبعت POST على راوت عندك بعد كل عملية دفع. لو الراوت مفتوح من غير تحقق، أي حد يقدر يبعت جسم فيه success=true ويخلّي الأوردر يتنفّذ من غير ما يدفع. الحل إنك تحسب HMAC-SHA512 على نفس الـ20 حقل اللي Paymob بيوقّعهم وبترتيبهم، وتقارن.</p>
+</div>
+<div class="panel">
+<h2>التركيب</h2>
+<p class="sub">حط السر من Paymob: Settings > API Keys > HMAC Secret.</p>
+<div class="codebox"><div class="bar"><span class="langlabel">bash</span><button class="copy" type="button" data-copy data-copied="تم النسخ">نسخ</button></div><pre><code>composer require mohamed-haroun/laravel-paymob-hmac</code></pre></div>
+<h2>مثال: استخدام كـ middleware</h2>
+<div class="codebox"><div class="bar"><span class="langlabel">php</span><button class="copy" type="button" data-copy data-copied="تم النسخ">نسخ</button></div><pre><code>Route::post('/paymob/callback', PaymobCallbackController::class)
+    -&gt;middleware(\MohamedHaroun\PaymobHmac\Http\Middleware\VerifyPaymobHmac::class);</code></pre></div>
+<h2>أو من غير middleware</h2>
+<div class="codebox"><div class="bar"><span class="langlabel">php</span><button class="copy" type="button" data-copy data-copied="تم النسخ">نسخ</button></div><pre><code>use MohamedHaroun\PaymobHmac\PaymobHmac;
+
+$ok = app(PaymobHmac::class)-&gt;verify(
+    $request-&gt;json('obj'),
+    $request-&gt;query('hmac'),
+);</code></pre></div>
+</div>
+<div class="panel">
+<h2>اللي جواها</h2>
+<ul class="clean"><li>HMAC-SHA512 على الـ20 حقل بترتيب توثيق Paymob، والقيم المنطقية بتتحوّل true/false</li><li>مقارنة في وقت ثابت (hash_equals)، والتوقيع الغلط أو الناقص بيرجّع 401</li><li>Middleware جاهز على الراوت، أو كلاس تناديه من أي مكان</li><li>إعداد واحد: PAYMOB_HMAC_SECRET من لوحة Paymob</li></ul>
+</div>
+<div class="limits">
+<h2>الحدود</h2>
+<p class="note">القسم ده مكتوب بصراحة: اللي ناقص واللي لسه متجربش.</p>
+<ul><li>إشعار Transaction Processed (POST) بس. إشعارات card-token و GET response ليها قايمة حقول مختلفة ولسه مش مدعومة.</li><li>توثيق Paymob مش بيقول الحقل الـ null يتحوّل لإيه؛ الباكدج بتعامله كـ string فاضي. لو قابلت callback بيفشل بسبب حقل null، افتح issue بالـ payload من غير بيانات حساسة.</li><li>التحقق لوحده مش كفاية: خزّن obj.id بـ unique constraint عشان الـ callback المتكرر ميفولّفش الأوردر مرتين.</li></ul>
+</div>
+<div class="panel">
+<h2>الاختبارات</h2>
+<p>4 اختبارات و9 تحققات، منها المعاملة النموذجية من توثيق Paymob بتوقيع ثابت معروف.</p>
+<div class="links">
+<a href="https://github.com/mohamed-haroun/laravel-paymob-hmac" rel="noopener">GitHub</a>
+<a href="https://packagist.org/packages/mohamed-haroun/laravel-paymob-hmac" rel="noopener">Packagist</a>
+<a href="https://github.com/mohamed-haroun/laravel-paymob-hmac#readme" rel="noopener">التوثيق الكامل (README)</a>
+</div>
+</div>
+<div class="next">
+<h2>باكدجات تانية</h2>
+<div class="cards"><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🗺️</span><h3>laravel-egypt-governorates</h3></div>
+<p>الـ27 محافظة بالعربي والإنجليزي مع slug ثابت، بدل ما تكتب القايمة من أول وجديد في كل مشروع.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-egypt-governorates</code></pre>
+<a class="go" href="../../packages/laravel-egypt-governorates/">صفحة الباكدج</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">↔️</span><h3>laravel-rtl-starter</h3></div>
+<p>لغة لكل طلب، اتجاه الصفحة، ورسائل تحقق بالعربي — من غير ما تعدّل كل view في المشروع.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-rtl-starter</code></pre>
+<a class="go" href="../../packages/laravel-rtl-starter/">صفحة الباكدج</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🛍️</span><h3>laravel-zid</h3></div>
+<p>OAuth، والهيدرز اللي زد بيطلبها، وendpoints للمنتجات والطلبات والعملاء والـ webhooks — في كلاس واحد.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-zid</code></pre>
+<a class="go" href="../../packages/laravel-zid/">صفحة الباكدج</a>
+</article></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h2>عربيكِت</h2><div>باكدجات من <a href="https://mohamedharoun.site" rel="noopener">محمد هارون</a></div></div>
+<div><h2>روابط</h2><ul>
+<li><a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a></li>
+<li><a href="https://packagist.org/packages/mohamed-haroun/" rel="noopener">Packagist</a></li>
+<li><a href="https://mohamed-haroun.github.io/laravel-dev-tools/" rel="noopener">أدوات Laravel مجانية</a></li>
+<li><a href="https://mohamedharoun.site" rel="noopener">الموقع الشخصي</a></li>
+</ul></div>
+</div>
+<div class="byline">كل الباكدجات MIT. مفيش تتبع ولا إعلانات على الموقع ده. · آخر تحديث: ديسمبر 2026</div>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+</body></html>
