@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zid stores in Laravel | Arabikit</title>
+<meta name="description" content="Laravel client for the Zid store API: OAuth, products, orders, customers and webhooks, with clear exceptions and tests.">
+<meta name="keywords" content="zid laravel, zid api client, laravel saudi ecommerce, zid oauth laravel, zid webhooks">
+<link rel="canonical" href="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-zid/">
+<link rel="alternate" hreflang="en" href="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-zid/">
+<link rel="alternate" hreflang="ar" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-zid/">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-zid/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#14202b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arabikit">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Zid stores in Laravel | Arabikit">
+<meta property="og:description" content="Laravel client for the Zid store API: OAuth, products, orders, customers and webhooks, with clear exceptions and tests.">
+<meta property="og:url" content="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-zid/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Zid stores in Laravel | Arabikit">
+<meta name="twitter:description" content="Laravel client for the Zid store API: OAuth, products, orders, customers and webhooks, with clear exceptions and tests.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "laravel-zid", "codeRepository": "https://github.com/mohamed-haroun/laravel-zid", "programmingLanguage": "PHP", "license": "https://opensource.org/licenses/MIT", "description": "Laravel client for the Zid store API: OAuth, products, orders, customers and webhooks, with clear exceptions and tests.", "url": "https://mohamed-haroun.github.io/arabikit/en/packages/laravel-zid/", "inLanguage": "en", "author": {"@type": "Person", "name": "Mohamed Haroun", "url": "https://github.com/mohamed-haroun"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohamed-haroun.github.io/arabikit/en/"}, {"@type": "ListItem", "position": 2, "name": "Packages", "item": "https://mohamed-haroun.github.io/arabikit/en/packages/"}, {"@type": "ListItem", "position": 3, "name": "laravel-zid", "item": "https://mohamed-haroun.github.io/arabikit/en/packages/laravel-zid/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../en/"><span class="mark">ع</span><span>Arabikit</span></a>
+<nav aria-label="Navigation">
+<a href="../../en/packages/">Packages</a>
+<a href="../../en/#principle">Principle</a>
+<a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a>
+<a class="lang" href="../../packages/laravel-zid/" hreflang="ar" lang="ar">العربية</a>
+</nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<p class="crumbs"><a href="../../en/">Home</a><span>›</span><a href="../../en/packages/">Packages</a><span>›</span>laravel-zid</p>
+<h1>Zid stores in Laravel</h1>
+<p class="lead">OAuth, the headers Zid expects, and the products, orders, customers and webhooks endpoints in one client.</p>
+<div class="meta">
+<span>Requirements: <b>PHP 8.2+ · Laravel 12 or 13 · a Zid Partner account</b></span>
+<span>Tests: <b>29 tests and 62 assertions across three files</b></span>
+</div>
+</div></div>
+<section><div class="wrap">
+<div class="panel">
+<h2>The problem</h2>
+<p>Zid's API needs the OAuth authorization-code flow, a manager token, extra headers on product calls, and Basic Auth on webhooks. Writing that from scratch in each project repeats details that are easy to get wrong.</p>
+</div>
+<div class="panel">
+<h2>Install</h2>
+<p class="sub">Needs ZID_CLIENT_ID and ZID_CLIENT_SECRET from an app in your Zid Partner account.</p>
+<div class="codebox"><div class="bar"><span class="langlabel">bash</span><button class="copy" type="button" data-copy data-copied="Copied">Copy</button></div><pre><code>composer require mohamed-haroun/laravel-zid</code></pre></div>
+<h2>Example: Connect and call</h2>
+<div class="codebox"><div class="bar"><span class="langlabel">php</span><button class="copy" type="button" data-copy data-copied="Copied">Copy</button></div><pre><code>use MohamedHaroun\Zid\Facades\Zid;
+
+$zid = Zid::connect($authorizationToken, $managerToken);
+
+$zid-&gt;orders()-&gt;list(['order_status' =&gt; 'new']);
+$zid-&gt;products()-&gt;find($id);</code></pre></div>
+<h2>The webhook route</h2>
+<div class="codebox"><div class="bar"><span class="langlabel">php</span><button class="copy" type="button" data-copy data-copied="Copied">Copy</button></div><pre><code>Route::post('/zid/webhook', ZidWebhookController::class)
+    -&gt;middleware('zid.webhook');</code></pre></div>
+</div>
+<div class="panel">
+<h2>What is inside</h2>
+<ul class="clean"><li>The full OAuth flow: state, exchangeCode, and refresh that returns a new refresh token and revokes the old one</li><li>Resources for account, products, orders, customers and webhooks, with pagination helpers for products and customers</li><li>Clear exceptions: ZidException with status and errorCode, RateLimitException with retryAfter</li><li>Webhook middleware that checks Basic Auth; every call goes through Laravel's HTTP client, so Http::fake() works</li></ul>
+</div>
+<div class="limits">
+<h2>Limits</h2>
+<p class="note">This section is written straight: what is missing and what has not been tried.</p>
+<ul><li>Written from Zid's documentation and never run against a live Zid store. The tests fake HTTP.</li><li>Partial coverage: categories, variants, stock, coupons and reverse orders are not wrapped. ZidClient exposes get, post, put, patch and delete if you need them.</li><li>Webhook payloads are not parsed into objects.</li><li>Laravel 12 and 13 only. Every 11.x release is flagged by Packagist security advisories, so it is excluded.</li></ul>
+</div>
+<div class="panel">
+<h2>Tests</h2>
+<p>29 tests and 62 assertions across three files, all with faked HTTP using request and response shapes from Zid's docs.</p>
+<div class="links">
+<a href="https://github.com/mohamed-haroun/laravel-zid" rel="noopener">GitHub</a>
+<a href="https://packagist.org/packages/mohamed-haroun/laravel-zid" rel="noopener">Packagist</a>
+<a href="https://github.com/mohamed-haroun/laravel-zid#readme" rel="noopener">Full docs (README)</a>
+</div>
+</div>
+<div class="next">
+<h2>Other packages</h2>
+<div class="cards"><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🔐</span><h3>laravel-paymob-hmac</h3></div>
+<p>Anyone who knows your callback URL can POST a fake payment notification. This package checks Paymob's signature before the order is fulfilled.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-paymob-hmac</code></pre>
+<a class="go" href="../../en/packages/laravel-paymob-hmac/">Package page</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🗺️</span><h3>laravel-egypt-governorates</h3></div>
+<p>The 27 governorates in Arabic and English with stable slugs, so you stop retyping the list in every project.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-egypt-governorates</code></pre>
+<a class="go" href="../../en/packages/laravel-egypt-governorates/">Package page</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">↔️</span><h3>laravel-rtl-starter</h3></div>
+<p>Locale per request, the right page direction, and Arabic validation messages, without touching every view.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-rtl-starter</code></pre>
+<a class="go" href="../../en/packages/laravel-rtl-starter/">Package page</a>
+</article></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h2>Arabikit</h2><div>Packages by <a href="https://mohamedharoun.site" rel="noopener">Mohamed Haroun</a></div></div>
+<div><h2>Links</h2><ul>
+<li><a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a></li>
+<li><a href="https://packagist.org/packages/mohamed-haroun/" rel="noopener">Packagist</a></li>
+<li><a href="https://mohamed-haroun.github.io/laravel-dev-tools/" rel="noopener">Free Laravel tools</a></li>
+<li><a href="https://mohamedharoun.site" rel="noopener">Personal site</a></li>
+</ul></div>
+</div>
+<div class="byline">All packages are MIT. No tracking and no ads on this site. · Last updated December 2026</div>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+</body></html>
