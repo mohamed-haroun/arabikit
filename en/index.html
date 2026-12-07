@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arabikit — Laravel packages for Arabic projects</title>
+<meta name="description" content="Open-source Laravel packages for Arabic projects: Paymob callback verification, Egyptian governorates, Arabic and RTL, and a Zid store client. PHP 8.2+, Laravel 11 to 13.">
+<meta name="keywords" content="laravel packages arabic, laravel rtl, paymob laravel, egypt governorates laravel, zid laravel, arabic laravel">
+<link rel="canonical" href="https://mohamed-haroun.github.io/arabikit/en/">
+<link rel="alternate" hreflang="en" href="https://mohamed-haroun.github.io/arabikit/en/">
+<link rel="alternate" hreflang="ar" href="https://mohamed-haroun.github.io/arabikit/">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-haroun.github.io/arabikit/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#14202b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arabikit">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Arabikit — Laravel packages for Arabic projects">
+<meta property="og:description" content="Open-source Laravel packages for Arabic projects: Paymob callback verification, Egyptian governorates, Arabic and RTL, and a Zid store client. PHP 8.2+, Laravel 11 to 13.">
+<meta property="og:url" content="https://mohamed-haroun.github.io/arabikit/en/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Arabikit — Laravel packages for Arabic projects">
+<meta name="twitter:description" content="Open-source Laravel packages for Arabic projects: Paymob callback verification, Egyptian governorates, Arabic and RTL, and a Zid store client. PHP 8.2+, Laravel 11 to 13.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Arabikit", "alternateName": "عربيكِت", "url": "https://mohamed-haroun.github.io/arabikit/en/", "inLanguage": ["en"], "description": "Open-source Laravel packages for Arabic projects: Paymob callback verification, Egyptian governorates, Arabic and RTL, and a Zid store client. PHP 8.2+, Laravel 11 to 13.", "author": {"@type": "Person", "name": "Mohamed Haroun", "url": "https://github.com/mohamed-haroun"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="en/"><span class="mark">ع</span><span>Arabikit</span></a>
+<nav aria-label="Navigation">
+<a href="en/packages/">Packages</a>
+<a href="en/#principle">Principle</a>
+<a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a>
+<a class="lang" href="" hreflang="ar" lang="ar">العربية</a>
+</nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<span class="kicker">Open source · MIT</span>
+<h1>Laravel packages for Arabic projects</h1>
+<p class="lead">Four open-source packages for the problems every Arabic project hits: Paymob payments, shipping governorates, Arabic and RTL, and Zid stores. One composer line each.</p>
+<div class="actions">
+<a class="btn primary" href="en/packages/">See the packages</a>
+<a class="btn ghost" href="https://github.com/mohamed-haroun" rel="noopener">Code on GitHub</a>
+</div>
+</div></div>
+<section><div class="wrap">
+<h2>Four packages, four problems</h2>
+<p class="sub">Packages</p>
+<div class="cards">
+<article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🔐</span><h3>laravel-paymob-hmac</h3></div>
+<p>Anyone who knows your callback URL can POST a fake payment notification. This package checks Paymob's signature before the order is fulfilled.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-paymob-hmac</code></pre>
+<a class="go" href="en/packages/laravel-paymob-hmac/">Package page</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🗺️</span><h3>laravel-egypt-governorates</h3></div>
+<p>The 27 governorates in Arabic and English with stable slugs, so you stop retyping the list in every project.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-egypt-governorates</code></pre>
+<a class="go" href="en/packages/laravel-egypt-governorates/">Package page</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">↔️</span><h3>laravel-rtl-starter</h3></div>
+<p>Locale per request, the right page direction, and Arabic validation messages, without touching every view.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-rtl-starter</code></pre>
+<a class="go" href="en/packages/laravel-rtl-starter/">Package page</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🛍️</span><h3>laravel-zid</h3></div>
+<p>OAuth, the headers Zid expects, and the products, orders, customers and webhooks endpoints in one client.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-zid</code></pre>
+<a class="go" href="en/packages/laravel-zid/">Package page</a>
+</article>
+</div>
+</div></section>
+<section id="principle"><div class="wrap">
+<h2>The principle</h2>
+<p class="lead">Each package here does one small job and does it properly. None of them claims more than it contains, and every page has a Limits section that says what is missing and what has not been tried against a real environment.</p>
+</div></section>
+<section><div class="wrap">
+<h2>Common questions</h2>
+<details><summary>How do I verify Paymob payment callbacks in Laravel?</summary><p>Recompute the HMAC-SHA512 over the 20 fields Paymob signs and compare it with the hmac query parameter. laravel-paymob-hmac does that as middleware or as a class, and returns a 401 on a wrong signature.</p></details><details><summary>How do I add Arabic and RTL to a Laravel project?</summary><p>Middleware that reads the locale from ?lang and remembers it, a layout that sets lang and dir correctly, and Arabic validation messages. laravel-rtl-starter bundles the three. With Tailwind, use ms-4, ps-4 and text-start instead of ml-4, pl-4 and text-left.</p></details><details><summary>How do I build a governorate list for an Egyptian checkout form?</summary><p>Key your shipping table on a stable slug rather than the Arabic name. laravel-egypt-governorates ships the 27 governorates with both names and a validation rule.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h2>Arabikit</h2><div>Packages by <a href="https://mohamedharoun.site" rel="noopener">Mohamed Haroun</a></div></div>
+<div><h2>Links</h2><ul>
+<li><a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a></li>
+<li><a href="https://packagist.org/packages/mohamed-haroun/" rel="noopener">Packagist</a></li>
+<li><a href="https://mohamed-haroun.github.io/laravel-dev-tools/" rel="noopener">Free Laravel tools</a></li>
+<li><a href="https://mohamedharoun.site" rel="noopener">Personal site</a></li>
+</ul></div>
+</div>
+<div class="byline">All packages are MIT. No tracking and no ads on this site. · Last updated December 2026</div>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body></html>
