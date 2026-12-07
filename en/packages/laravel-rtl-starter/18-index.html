@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arabic and RTL in Laravel | Arabikit</title>
+<meta name="description" content="Arabic-first kit for Laravel: locale middleware, an RTL Blade layout and Arabic validation messages. A fast start for any Arabic project.">
+<meta name="keywords" content="laravel rtl, laravel arabic, arabic localization laravel, rtl blade layout, laravel i18n arabic">
+<link rel="canonical" href="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-rtl-starter/">
+<link rel="alternate" hreflang="en" href="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-rtl-starter/">
+<link rel="alternate" hreflang="ar" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-rtl-starter/">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-haroun.github.io/arabikit/packages/laravel-rtl-starter/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#14202b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arabikit">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Arabic and RTL in Laravel | Arabikit">
+<meta property="og:description" content="Arabic-first kit for Laravel: locale middleware, an RTL Blade layout and Arabic validation messages. A fast start for any Arabic project.">
+<meta property="og:url" content="https://mohamed-haroun.github.io/arabikit/en/packages/laravel-rtl-starter/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Arabic and RTL in Laravel | Arabikit">
+<meta name="twitter:description" content="Arabic-first kit for Laravel: locale middleware, an RTL Blade layout and Arabic validation messages. A fast start for any Arabic project.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "laravel-rtl-starter", "codeRepository": "https://github.com/mohamed-haroun/laravel-rtl-starter", "programmingLanguage": "PHP", "license": "https://opensource.org/licenses/MIT", "description": "Arabic-first kit for Laravel: locale middleware, an RTL Blade layout and Arabic validation messages. A fast start for any Arabic project.", "url": "https://mohamed-haroun.github.io/arabikit/en/packages/laravel-rtl-starter/", "inLanguage": "en", "author": {"@type": "Person", "name": "Mohamed Haroun", "url": "https://github.com/mohamed-haroun"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohamed-haroun.github.io/arabikit/en/"}, {"@type": "ListItem", "position": 2, "name": "Packages", "item": "https://mohamed-haroun.github.io/arabikit/en/packages/"}, {"@type": "ListItem", "position": 3, "name": "laravel-rtl-starter", "item": "https://mohamed-haroun.github.io/arabikit/en/packages/laravel-rtl-starter/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../en/"><span class="mark">ع</span><span>Arabikit</span></a>
+<nav aria-label="Navigation">
+<a href="../../en/packages/">Packages</a>
+<a href="../../en/#principle">Principle</a>
+<a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a>
+<a class="lang" href="../../packages/laravel-rtl-starter/" hreflang="ar" lang="ar">العربية</a>
+</nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<p class="crumbs"><a href="../../en/">Home</a><span>›</span><a href="../../en/packages/">Packages</a><span>›</span>laravel-rtl-starter</p>
+<h1>Arabic and RTL in Laravel</h1>
+<p class="lead">Locale per request, the right page direction, and Arabic validation messages, without touching every view.</p>
+<div class="meta">
+<span>Requirements: <b>PHP 8.2+ · Laravel 11 or 12</b></span>
+<span>Tests: <b>2 tests and 5 assertions</b></span>
+</div>
+</div></div>
+<section><div class="wrap">
+<div class="panel">
+<h2>The problem</h2>
+<p>Arabic support in a Laravel project is always the same three pieces: middleware that reads the locale and remembers it, a layout that sets lang and dir correctly, and Arabic validation messages. This package puts them in one place.</p>
+</div>
+<div class="panel">
+<h2>Install</h2>
+<p class="sub">After installing, register the middleware in bootstrap/app.php.</p>
+<div class="codebox"><div class="bar"><span class="langlabel">bash</span><button class="copy" type="button" data-copy data-copied="Copied">Copy</button></div><pre><code>composer require mohamed-haroun/laravel-rtl-starter</code></pre></div>
+<h2>Example: A page</h2>
+<div class="codebox"><div class="bar"><span class="langlabel">blade</span><button class="copy" type="button" data-copy data-copied="Copied">Copy</button></div><pre><code>&lt;x-rtl::layout title="Home"&gt;
+    &lt;h1&gt;أهلًا&lt;/h1&gt;
+&lt;/x-rtl::layout&gt;</code></pre></div>
+<h2>Register and publish</h2>
+<div class="codebox"><div class="bar"><span class="langlabel">php</span><button class="copy" type="button" data-copy data-copied="Copied">Copy</button></div><pre><code>// bootstrap/app.php
+-&gt;withMiddleware(function (Middleware $middleware) {
+    $middleware-&gt;web(append: [
+        \MohamedHaroun\RtlStarter\Http\Middleware\SetLocale::class,
+    ]);
+})</code></pre></div>
+</div>
+<div class="panel">
+<h2>What is inside</h2>
+<ul class="clean"><li>SetLocale middleware: ?lang=ar or ?lang=en, remembered in the session, limited to the locales you allow</li><li><x-rtl::layout> sets the right lang and dir and loads the Cairo font</li><li>@dir directive prints rtl or ltr for the current locale</li><li>Arabic validation messages, publishable with vendor:publish</li></ul>
+</div>
+<div class="limits">
+<h2>Limits</h2>
+<p class="note">This section is written straight: what is missing and what has not been tried.</p>
+<ul><li>The thinnest of the four: the tests cover Direction only. The middleware and the layout have no tests yet.</li><li>The Arabic validation messages are not the full Laravel set; missing rules need a pull request.</li><li>The layout loads the Cairo font from Google Fonts. If you want no external request, publish the view and edit it.</li></ul>
+</div>
+<div class="panel">
+<h2>Tests</h2>
+<p>2 tests and 5 assertions, on Direction only.</p>
+<div class="links">
+<a href="https://github.com/mohamed-haroun/laravel-rtl-starter" rel="noopener">GitHub</a>
+<a href="https://packagist.org/packages/mohamed-haroun/laravel-rtl-starter" rel="noopener">Packagist</a>
+<a href="https://github.com/mohamed-haroun/laravel-rtl-starter#readme" rel="noopener">Full docs (README)</a>
+</div>
+</div>
+<div class="next">
+<h2>Other packages</h2>
+<div class="cards"><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🔐</span><h3>laravel-paymob-hmac</h3></div>
+<p>Anyone who knows your callback URL can POST a fake payment notification. This package checks Paymob's signature before the order is fulfilled.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-paymob-hmac</code></pre>
+<a class="go" href="../../en/packages/laravel-paymob-hmac/">Package page</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🗺️</span><h3>laravel-egypt-governorates</h3></div>
+<p>The 27 governorates in Arabic and English with stable slugs, so you stop retyping the list in every project.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-egypt-governorates</code></pre>
+<a class="go" href="../../en/packages/laravel-egypt-governorates/">Package page</a>
+</article><article class="card">
+<div class="top"><span class="ico" aria-hidden="true">🛍️</span><h3>laravel-zid</h3></div>
+<p>OAuth, the headers Zid expects, and the products, orders, customers and webhooks endpoints in one client.</p>
+<pre class="cmd"><code>composer require mohamed-haroun/laravel-zid</code></pre>
+<a class="go" href="../../en/packages/laravel-zid/">Package page</a>
+</article></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h2>Arabikit</h2><div>Packages by <a href="https://mohamedharoun.site" rel="noopener">Mohamed Haroun</a></div></div>
+<div><h2>Links</h2><ul>
+<li><a href="https://github.com/mohamed-haroun" rel="noopener">GitHub</a></li>
+<li><a href="https://packagist.org/packages/mohamed-haroun/" rel="noopener">Packagist</a></li>
+<li><a href="https://mohamed-haroun.github.io/laravel-dev-tools/" rel="noopener">Free Laravel tools</a></li>
+<li><a href="https://mohamedharoun.site" rel="noopener">Personal site</a></li>
+</ul></div>
+</div>
+<div class="byline">All packages are MIT. No tracking and no ads on this site. · Last updated December 2026</div>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+</body></html>
